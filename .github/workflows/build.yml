@@ -1,0 +1,23 @@
+name: Build Info Batosine Tchouho Dorian
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  generate-artifact:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout du depot
+        uses: actions/checkout@v3
+
+      - name: Generer build_info.txt avec la date du jour
+        run: date > build_info.txt
+
+      - name: Uploader build_info.txt comme artifact telechargeable
+        uses: actions/upload-artifact@v3
+        with:
+          name: build-info-batosine-tchouho
+          path: build_info.txt
